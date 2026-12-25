@@ -1,1 +1,13 @@
 date,database,query,hits,included,notes
+2026-12-25,OpenAlex,Urdu claim verification benchmark,11,,auto-counted; duplicates removed
+2026-12-25,OpenAlex,Urdu hallucination question answering,12,,auto-counted; duplicates removed
+2026-12-25,arXiv,Hinglish truthfulness probing,1,,auto-counted; duplicates removed
+2026-12-25,arXiv,Nastaliq Roman Urdu evaluation,1,,auto-counted; duplicates removed
+2026-12-25,arXiv,Roman Urdu code-mixing LLM benchmark,1,,auto-counted; duplicates removed
+2026-12-25,arXiv,Urdu claim verification benchmark,1,,auto-counted; duplicates removed
+2026-12-25,arXiv,Urdu fact verification,2,,auto-counted; duplicates removed
+2026-12-25,arXiv,Urdu hallucination question answering,1,,auto-counted; duplicates removed
+2026-12-25,ACL Anthology,MANUAL: add your queries here,,,manual search pending
+2026-12-25,Google Scholar,MANUAL: add your queries here,,,manual search pending
+2026-12-25,Semantic Scholar,MANUAL: add your queries here,,,manual search pending
+2026-12-25,Zenodo,MANUAL: add your queries here,,,manual search pending
