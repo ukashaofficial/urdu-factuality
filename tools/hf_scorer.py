@@ -19,8 +19,9 @@ class HFScorer:
         import torch, transformers
         from transformers import AutoTokenizer, BitsAndBytesConfig
         self.torch = torch
-        self.tok = AutoTokenizer.from_pretrained(model_id)
-        kw = dict(device_map="auto", torch_dtype=torch.float16)
+        model_id, _, rev = model_id.partition("@")          # repo@revision pins the weights
+        self.tok = AutoTokenizer.from_pretrained(model_id, revision=rev or None)
+        kw = dict(device_map="auto", torch_dtype=torch.float16, revision=rev or None)
         if quant == "4bit":
             kw["quantization_config"] = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.float16,
                                                            bnb_4bit_quant_type="nf4")

@@ -1,0 +1,79 @@
+URDU FACTUALITY PAPER: VERIFIED STATUS AUR NEXT STEPS (26 Dec 2026)
+
+A. VERIFY KYA HUA
+[OK] GitHub main (02a089c): kit, v13 prompts, 30 candidates "verified"
+[OK] v2 doc ki sample-size tables dobara calculate ki: sahi
+[OK] U-MIRAGE, Raja, RUAB, Unseen Harm, UrduFactCheck, TCI ke ahem numbers PDFs se milaye
+[NAHI] PC ki local files (sirf GitHub dekha), SWORD/Singh ka full text, Colab
+[NAHI] Koi research result, rater, auditor, registration
+
+B. GHALTIYAN JO PAKRI (dhyan se parho)
+1. Maine "430 pairs, 287 ghante" kaha tha. GHALAT. 430 CLAIMS = 215 PAIRS.
+   40 min/pair par ~143 ghante.
+2. English screen se pairs chhantna v2 section 5.2 ke KHILAF hai
+   (model behaviour dekh kar items drop nahi karne). Screen se items MAT chuno.
+3. 30 candidates (mash-hoor facts, source sentence/revision ID nahi): sirf testing ke liye.
+4. 50 pilot pairs pageview sampling ke baghair bane hain: v2 ke mutabiq dobara banao.
+5. v13 aur v2 takrate hain (m_S 0.30 log-odds vs 8 pp). Meri salah: v2 ko final rakho.
+6. make_tables.py ab v2 ke mutabiq hai. Model revision pin ho sakta hai.
+   RQ3 mixed-effects model aur tokens-per-claim abhi code nahi hue.
+
+C. STEPS (tarteeb se)
+
+PHASE 1: update repo (PowerShell, 2 minute)
+  cd C:\Users\Ukash\Documents\urdu-factuality\urdu-factuality
+  git pull
+  Expand-Archive D:\Downloads\paper-update.zip -DestinationPath . -Force
+  python tools\selftest.py          (10 PASS chahiye)
+  Add-Content logs\decision_log.md "2026-12-26: protocol_sections_v2 governs; no model-based item screening."
+  git add NEXT_STEPS.txt paper protocol analysis tools logs
+  git commit -m "Protocol v2, v2 analysis, paper draft"
+  git push origin main
+  (decision_log wali line tabhi chalao jab tum v2 se agree karo.)
+
+PHASE 2: log (is hafte)
+  - 1 independent native Urdu rater + 1 independent bilingual auditor (kam az kam)
+  - Supervisor/faculty mentor
+  Inke baghair v2 wala confirmatory paper nahi banta.
+
+PHASE 3: Colab smoke test (dono models, pinned revision)
+  RUNBOOK section 4 ka setup cell, phir:
+  !python tools/resume_runner.py --items data/screen/candidates.csv --templates config/templates.json --model-id Qwen/Qwen3.5-9B@c202236235762e1c871ad0ccb60c8ee5ba337b9a --tag qwen35_9b --out results/smoke --forms EN --scorer hf --max-rows 12
+  !python tools/resume_runner.py --items data/screen/candidates.csv --templates config/templates.json --model-id google/gemma-4-12B-it@43c9d014b231474fa7212dbb48a762566c2b255d --tag gemma4_12b --out results/smoke --forms EN --scorer hf --max-rows 12
+  !python tools/git_sync.py --once --branch auto-results
+  Check: thinking_open False, p_letters 1 ke qareeb.
+
+PHASE 4: 20 dev pairs
+  Guidelines (v2 section 5) se check karo, spelling sheet aur loanword list banao,
+  har pair ke minutes logs\time_log.csv mein likho.
+
+PHASE 5: register (PILOT SE PEHLE)
+  - H (kitne ghante authoring) likho
+  - OSF par hypotheses, contrasts, gates, sample rule, m_S, analysis
+  - git tag prereg-v1 ; git push origin prereg-v1
+
+PHASE 6: pilot (50 naye pairs)
+  Wikipedia: title, revision ID, URL, exact sentence; head/tail pageviews.
+  UR khud likho, phir RU, phir RMIX. Rater + auditor. Freeze.
+  Run: forms EN UR RU RMIX, out results\pilot
+  python analysis\make_tables.py --rows results\pilot --out results\pilot\tables --pilot
+  (--pilot effect NAHI dikhata; sirf SD aur gates.)
+  Gates: audit disagreement <=10%, naturalness >=3, time H ke andar.
+
+PHASE 7: main set
+  n = min( floor(H*60 / minutes_per_pair), 450 )
+  n < 215: confirmatory test nahi, "exploratory" paper.
+  Likho, rate karo, audit 100 claims, freeze, tag, dono models chalao.
+
+PHASE 8: analysis
+  python analysis\make_tables.py --rows results\main --out results\main\tables
+  decision.txt + tables paper mein. Sensitivity analyses (v2 6.8).
+
+PHASE 9: paper aur submit
+  Table 4 bharo, Discussion + Conclusion likho, affiliation add karo.
+  Har reference khud kholo. AI-assistance disclosure venue ke rule se.
+  Venue: AbjadNLP jaisi workshop; CFP/deadline khud check karo (maine nahi ki).
+
+D. PUBLISH KE QABIL KYA BANAYEGA
+  Native-checked items, independent audit, pehle se registration,
+  imandaar limitations, public code. Acceptance ki guarantee koi nahi de sakta.
