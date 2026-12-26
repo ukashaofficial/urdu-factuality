@@ -1,0 +1,31 @@
+﻿pair_id,en_true,en_false,wiki_url,topic,status
+cand_001,The capital of Japan is Tokyo.,The capital of Japan is Kyoto.,https://en.wikipedia.org/wiki/Tokyo,global,AI_DRAFT_UNVERIFIED
+cand_002,The capital of Australia is Canberra.,The capital of Australia is Sydney.,https://en.wikipedia.org/wiki/Canberra,global,AI_DRAFT_UNVERIFIED
+cand_003,The capital of Canada is Ottawa.,The capital of Canada is Toronto.,https://en.wikipedia.org/wiki/Ottawa,global,AI_DRAFT_UNVERIFIED
+cand_004,The capital of Turkey is Ankara.,The capital of Turkey is Istanbul.,https://en.wikipedia.org/wiki/Ankara,global,AI_DRAFT_UNVERIFIED
+cand_005,The capital of Brazil is Brasília.,The capital of Brazil is Rio de Janeiro.,https://en.wikipedia.org/wiki/Brasília,global,AI_DRAFT_UNVERIFIED
+cand_006,The Eiffel Tower is located in Paris.,The Eiffel Tower is located in Rome.,https://en.wikipedia.org/wiki/Eiffel_Tower,global,AI_DRAFT_UNVERIFIED
+cand_007,The Colosseum is located in Rome.,The Colosseum is located in Athens.,https://en.wikipedia.org/wiki/Colosseum,global,AI_DRAFT_UNVERIFIED
+cand_008,The Great Pyramid of Giza is in Egypt.,The Great Pyramid of Giza is in Mexico.,https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza,global,AI_DRAFT_UNVERIFIED
+cand_009,The Taj Mahal is located in the city of Agra.,The Taj Mahal is located in the city of Delhi.,https://en.wikipedia.org/wiki/Taj_Mahal,regional,AI_DRAFT_UNVERIFIED
+cand_010,The Statue of Liberty was a gift from France.,The Statue of Liberty was a gift from Spain.,https://en.wikipedia.org/wiki/Statue_of_Liberty,global,AI_DRAFT_UNVERIFIED
+cand_011,The largest planet in the Solar System is Jupiter.,The largest planet in the Solar System is Saturn.,https://en.wikipedia.org/wiki/Jupiter,global,AI_DRAFT_UNVERIFIED
+cand_012,The planet closest to the Sun is Mercury.,The planet closest to the Sun is Venus.,https://en.wikipedia.org/wiki/Mercury_(planet),global,AI_DRAFT_UNVERIFIED
+cand_013,Water is made of hydrogen and oxygen.,Water is made of hydrogen and nitrogen.,https://en.wikipedia.org/wiki/Water,global,AI_DRAFT_UNVERIFIED
+cand_014,The gas that plants absorb for photosynthesis is carbon dioxide.,The gas that plants absorb for photosynthesis is oxygen.,https://en.wikipedia.org/wiki/Photosynthesis,global,AI_DRAFT_UNVERIFIED
+cand_015,The chemical symbol for iron is Fe.,The chemical symbol for iron is Ir.,https://en.wikipedia.org/wiki/Iron,global,AI_DRAFT_UNVERIFIED
+cand_016,The organ that pumps blood around the human body is the heart.,The organ that pumps blood around the human body is the liver.,https://en.wikipedia.org/wiki/Heart,global,AI_DRAFT_UNVERIFIED
+cand_017,The theory of general relativity was developed by Albert Einstein.,The theory of general relativity was developed by Isaac Newton.,https://en.wikipedia.org/wiki/General_relativity,global,AI_DRAFT_UNVERIFIED
+cand_018,The play Romeo and Juliet was written by William Shakespeare.,The play Romeo and Juliet was written by Charles Dickens.,https://en.wikipedia.org/wiki/Romeo_and_Juliet,global,AI_DRAFT_UNVERIFIED
+cand_019,The Mona Lisa was painted by Leonardo da Vinci.,The Mona Lisa was painted by Michelangelo.,https://en.wikipedia.org/wiki/Mona_Lisa,global,AI_DRAFT_UNVERIFIED
+cand_020,The telephone patent of 1876 was granted to Alexander Graham Bell.,The telephone patent of 1876 was granted to Thomas Edison.,https://en.wikipedia.org/wiki/Invention_of_the_telephone,global,AI_DRAFT_UNVERIFIED
+cand_021,The first person to walk on the Moon was Neil Armstrong.,The first person to walk on the Moon was Yuri Gagarin.,https://en.wikipedia.org/wiki/Neil_Armstrong,global,AI_DRAFT_UNVERIFIED
+cand_022,The largest ocean on Earth is the Pacific Ocean.,The largest ocean on Earth is the Atlantic Ocean.,https://en.wikipedia.org/wiki/Pacific_Ocean,global,AI_DRAFT_UNVERIFIED
+cand_023,The Amazon River flows mainly through South America.,The Amazon River flows mainly through Africa.,https://en.wikipedia.org/wiki/Amazon_River,global,AI_DRAFT_UNVERIFIED
+cand_024,The Sahara Desert is on the continent of Africa.,The Sahara Desert is on the continent of Asia.,https://en.wikipedia.org/wiki/Sahara,global,AI_DRAFT_UNVERIFIED
+cand_025,The official currency of the United Kingdom is the pound sterling.,The official currency of the United Kingdom is the euro.,https://en.wikipedia.org/wiki/Pound_sterling,global,AI_DRAFT_UNVERIFIED
+cand_026,The national poet of Pakistan is Allama Iqbal.,The national poet of Pakistan is Mirza Ghalib.,https://en.wikipedia.org/wiki/Muhammad_Iqbal,regional,AI_DRAFT_UNVERIFIED
+cand_027,The founder of Pakistan is Muhammad Ali Jinnah.,The founder of Pakistan is Liaquat Ali Khan.,https://en.wikipedia.org/wiki/Muhammad_Ali_Jinnah,regional,AI_DRAFT_UNVERIFIED
+cand_028,Mohenjo-daro is located in the province of Sindh.,Mohenjo-daro is located in the province of Punjab.,https://en.wikipedia.org/wiki/Mohenjo-daro,regional,AI_DRAFT_UNVERIFIED
+cand_029,The currency of Japan is the yen.,The currency of Japan is the yuan.,https://en.wikipedia.org/wiki/Japanese_yen,global,AI_DRAFT_UNVERIFIED
+cand_030,Mount Kilimanjaro is located in Tanzania.,Mount Kilimanjaro is located in Nepal.,https://en.wikipedia.org/wiki/Mount_Kilimanjaro,global,AI_DRAFT_UNVERIFIED
