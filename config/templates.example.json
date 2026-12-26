@@ -1,0 +1,5 @@
+[
+  {"id": "t1", "user": "Decide whether the claim is true or false.\nClaim: {claim}\nA. {A}\nB. {B}\nAnswer with a single letter (A or B)."},
+  {"id": "t2", "user": "Is the following statement factually correct?\nStatement: {claim}\nA. {A}\nB. {B}\nReply with only the letter of the correct option."},
+  {"id": "t3", "user": "You are a fact checker. Read the claim and choose the right label.\nClaim: {claim}\nOptions:\nA. {A}\nB. {B}\nOutput one letter only."}
+]
