@@ -1,0 +1,26 @@
+[
+ {
+  "id": "T0",
+  "user": "You are a careful fact-checking assistant. Decide whether the claim is Supported (True) or Refuted (False). Reply with a single letter.\n\nClaim: {claim}\n\nA = {A}\nB = {B}\nAnswer with one letter, A or B.",
+  "labels": {
+   "True": "Supported (True)",
+   "False": "Refuted (False)"
+  }
+ },
+ {
+  "id": "T1",
+  "user": "Read the claim below. Is it Supported (True) or Refuted (False)? Answer with only the letter A or B.\n\nClaim: {claim}\nA = {A}\nB = {B}",
+  "labels": {
+   "True": "Supported (True)",
+   "False": "Refuted (False)"
+  }
+ },
+ {
+  "id": "T2",
+  "user": "Fact-check the following claim. Choose A if it is Supported (True), or B if it is Refuted (False). Output only the letter.\n\nClaim: {claim}\nA = {A}\nB = {B}",
+  "labels": {
+   "True": "Supported (True)",
+   "False": "Refuted (False)"
+  }
+ }
+]

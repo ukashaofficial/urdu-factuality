@@ -174,6 +174,7 @@ def main():
 
     scorer = load_scorer(a.scorer, a.model_id, a.mock_delay)
     tmpl = {t["id"]: t["user"] for t in templates}
+    labels = {t["id"]: t.get("labels", {}) for t in templates}   # displayed option text
     t0 = time.time(); n_new = 0
     f = open(rows_path, "a", encoding="utf-8")
     try:
@@ -181,7 +182,8 @@ def main():
             if STOP or (a.max_rows and n_new >= a.max_rows):
                 break
             A, B = ORDERS[p["order"]]
-            prompt = tmpl[p["template"]].format(claim=p["text"], A=A, B=B)
+            lab = labels[p["template"]]
+            prompt = tmpl[p["template"]].format(claim=p["text"], A=lab.get(A, A), B=lab.get(B, B))
             gold_label = "True" if p["twin"] == "true" else "False"
             gold_letter = "A" if gold_label == A else "B"
             s = scorer.score(prompt, dict(key=row_key(a.tag, p), form=p["form"], twin=p["twin"], gold_letter=gold_letter))
