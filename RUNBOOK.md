@@ -43,7 +43,7 @@ python tools\resume_runner.py --items data\screen\candidates.csv --templates con
   --model-id Qwen/Qwen3.5-9B --tag qwen35_9b --out results\english_screen --forms EN --scorer hf
 python tools\resume_runner.py --items data\screen\candidates.csv --templates config\templates.json `
   --model-id google/gemma-4-12B-it --tag gemma4_12b --out results\english_screen --forms EN --scorer hf
-python analysis\english_screen.py --rows results\english_screen --out data\screen --min-cells 5
+python analysis\english_screen.py --rows results\english_screen --out data\screen --min-cells 5 --models qwen35_9b gemma4_12b
 python tools\status.py
 python tools\git_sync.py --once
 ```
@@ -52,10 +52,12 @@ Interrupted? Run the same two runner commands again. Changed a template or the C
 
 ## 3. Pilot / main run (AFTER registration), only the screened pairs
 
+First fill ur_/ru_/rmix_ columns for the survivors in the SAME candidates.csv (same pair_id).
+
 ```powershell
-python tools\resume_runner.py --items data\pilot\pilot_pairs.csv --templates config\templates.json `
+python tools\resume_runner.py --items data\screen\candidates.csv --templates config\templates.json `
   --model-id Qwen/Qwen3.5-9B --tag qwen35_9b --out results\pilot_v1 --only-pairs data\screen\survivors.txt --scorer hf
-python tools\resume_runner.py --items data\pilot\pilot_pairs.csv --templates config\templates.json `
+python tools\resume_runner.py --items data\screen\candidates.csv --templates config\templates.json `
   --model-id google/gemma-4-12B-it --tag gemma4_12b --out results\pilot_v1 --only-pairs data\screen\survivors.txt --scorer hf
 python analysis\make_tables.py --rows results\pilot_v1 --out results\pilot_v1\tables --power
 ```
@@ -81,6 +83,7 @@ if not os.path.isdir("/content/uf/.git"):
 g("fetch", "origin")
 if g("checkout", "-B", "auto-results", "origin/auto-results") != 0:   # first time: branch does not exist yet
     g("checkout", "-B", "auto-results")
+g("-c", "user.name=colab", "-c", "user.email=colab@users.noreply.github.com", "merge", "origin/main", "--no-edit")  # pick up newer main
 os.chdir("/content/uf")
 subprocess.run("pip -q install bitsandbytes accelerate transformers", shell=True)
 os.makedirs("logs", exist_ok=True)
@@ -93,7 +96,7 @@ runtime dies, just run both cells again and everything resumes from GitHub.
 %%bash
 cd /content/uf
 nohup python tools/git_sync.py --every 300 --branch auto-results > logs/sync.log 2>&1 &
-nohup bash -c "python tools/resume_runner.py --items data/pilot/pilot_pairs.csv --templates config/templates.json --model-id Qwen/Qwen3.5-9B --tag qwen35_9b --out results/pilot_v1 --only-pairs data/screen/survivors.txt --scorer hf && python tools/resume_runner.py --items data/pilot/pilot_pairs.csv --templates config/templates.json --model-id google/gemma-4-12B-it --tag gemma4_12b --out results/pilot_v1 --only-pairs data/screen/survivors.txt --scorer hf" > logs/run.log 2>&1 &
+nohup bash -c "python tools/resume_runner.py --items data/screen/candidates.csv --templates config/templates.json --model-id Qwen/Qwen3.5-9B --tag qwen35_9b --out results/pilot_v1 --only-pairs data/screen/survivors.txt --scorer hf && python tools/resume_runner.py --items data/screen/candidates.csv --templates config/templates.json --model-id google/gemma-4-12B-it --tag gemma4_12b --out results/pilot_v1 --only-pairs data/screen/survivors.txt --scorer hf" > logs/run.log 2>&1 &
 sleep 5; tail -n 3 logs/run.log
 ```
 Watch progress: `!tail -n 5 /content/uf/logs/run.log` and `!python /content/uf/tools/status.py`.
