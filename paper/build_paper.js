@@ -13,7 +13,7 @@ const dim=f=>{const b=fs.readFileSync(path.join(D,'figures',f));return [b.readUI
 const fig=(f,w,c)=>{const [x,y]=dim(f);return Fig(f,w,Math.round(w*y/x),c)};
 const C=d.AlignmentType.CENTER;
 const head=[P("Script or Mixing? A Matched-Pair Study of Closed-Book Claim Verification in Urdu",{a:C,r:{bold:true,size:30}}),
- P("Ukasha Zaheer",{a:C,r:{bold:true}}),P("[Affiliation and e-mail to be added]",{a:C}),
+ P("Ukasha Zaheer, Inam ul Hassan, Kinza Batool, Ashna Bashir",{a:C,r:{bold:true}}),P("[Affiliations and e-mails to be added]",{a:C}),
  P("Working draft, 26 December 2026. Study design only: no model results have been collected.",{a:C,r:{italics:true,size:18}})];
 const body=[
 H("Abstract"),
@@ -37,7 +37,7 @@ P("Source sentences come from English Wikipedia with title, revision ID, URL and
 P("UR is written directly in Urdu. RU is transliterated from UR and hand-corrected using a fixed spelling sheet. RMIX replaces 30-50% of RU content words with English. A frozen loanword list is treated as Urdu in all forms. Digits are Western in every form."),
 P("Table 2: Illustrative development item (not analysed).",{a:d.AlignmentType.LEFT,k:1,r:{bold:true,size:17}}),
 T([800,3735],[["Form","Supported claim"],["EN","K2 is located in the Karakoram mountain range."],["UR","کے ٹو سلسلہ کوہ قراقرم میں واقع ہے۔"],["RU","K2 silsila koh Karakoram mein waqay hai."],["RMIX","K2 Karakoram mountain range mein waqay hai."]]),
-P("Two independent native speakers rate naturalness (1-5) and confirm that the forms state the same fact; forms averaging below 3 are rewritten or the pair is dropped. An independent bilingual auditor checks all pilot labels and 100 main-set labels. Agreement is reported as raw agreement and weighted kappa. If only one rater and one auditor are available, this reduced plan is registered and no inter-rater kappa is claimed."),
+P("Two native speakers (co-authors who write no items and are blind to labels) rate naturalness (1-5) and confirm that the forms state the same fact; forms averaging below 3 are rewritten or the pair is dropped. A bilingual co-author who writes no items audits all pilot labels and 100 main-set labels. Agreement is reported as raw agreement and weighted kappa. Because raters and auditor are co-authors, they are not independent of the study team; this is disclosed as a limitation."),
 H("5 Method"),H("5.1 Models and Scoring",2),
 P("We use Qwen3.5-9B (revision c2022362) and Gemma 4 12B-it (revision 43c9d014) with 4-bit quantization. Each claim is presented with an English instruction. Three paraphrases and two label orders give six runs per claim and form. No text is generated: the label with the larger next-token logit is the verdict, and ties count 0.5. Weights revision, chat-template hash, quantization and hardware are recorded."),
 H("5.2 Analysis",2),
@@ -53,9 +53,11 @@ P("Not yet available. Table 4 is the reporting shell; it will be filled only fro
 P("Table 4: Primary and secondary contrasts (pending).",{a:d.AlignmentType.LEFT,k:1,r:{bold:true,size:17}}),
 T([1400,800,1335,1000],[["Model","Contrast","Effect (95% CI)","p"],["Qwen3.5-9B","M","pending","pending"],["Gemma 4 12B","M","pending","pending"],["Qwen3.5-9B","S","pending","pending"],["Gemma 4 12B","S","pending","pending"]]),
 H("7 Limitations"),
-P("Conclusions will apply to two quantized models, one task, English instructions and Wikipedia facts. Transliteration may make RU look mechanical, and a single author writes the items. The sample cannot resolve differences of one or two points. Font and calligraphic rendering are not manipulated. No causal claim about tokenization is made."),
+P("Conclusions will apply to two quantized models, one task, English instructions and Wikipedia facts. Transliteration may make RU look mechanical, a single author writes the items, and the raters and auditor are co-authors. The sample cannot resolve differences of one or two points. Font and calligraphic rendering are not manipulated. No causal claim about tokenization is made."),
 H("8 Ethics and Release"),
-P("No personal data are collected. Raters will be acknowledged. Wikipedia-derived items will be released under CC BY-SA 4.0 with attribution and a change notice, and code under an open licence. AI assistance in drafting text, code or items will be disclosed as the venue requires."),
+P("No personal data are collected.  Wikipedia-derived items will be released under CC BY-SA 4.0 with attribution and a change notice, and code under an open licence. AI assistance in drafting text, code or items will be disclosed as the venue requires."),
+H("Author Contributions (planned)"),
+P("Ukasha Zaheer: conceptualization, item writing, software, analysis, original draft. Inam ul Hassan: label audit, review and editing. Kinza Batool: naturalness and meaning rating, methodology review, editing. Ashna Bashir: naturalness and meaning rating, literature verification, editing. This statement will be updated to match the work actually done, and all authors will approve the final version."),
 H("References"),
 ...["Sarfraz Ahmad et al. 2025. UrduFactCheck: An agentic fact-checking framework for Urdu with evidence boosting and benchmarking. Findings of EMNLP 2025, 22788-22802.",
 "Ali Faheem, Faizad Ullah, Muhammad Hammad, Ahmed Hassan, Muhammad Sohaib Ayub and Asim Karim. 2026. U-MIRAGE: Benchmarking chain-of-thought reasoning for Urdu medical QA. AbjadNLP 2026, 453-460.",
